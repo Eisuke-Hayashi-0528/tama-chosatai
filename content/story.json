@@ -1,0 +1,214 @@
+{
+  "title": "TAMA調査隊",
+  "subtitle": "〜TIBに眠る多摩の謎を解け〜",
+  "attract": {
+    "tapToStart": "タップして調査を始める",
+    "badge": "DEMO"
+  },
+  "prologue": {
+    "caseLabel": "CASE FILE 01",
+    "caseTitle": "TIBに眠るリンク装置",
+    "speaker": "TIB調査本部長",
+    "lines": [
+      {
+        "text": "来てくれたか、調査隊員。待っていたよ。",
+        "face": "smile"
+      },
+      {
+        "text": "ここTIBは、東京のスタートアップが大きく育つ場所だ。",
+        "face": "normal"
+      },
+      {
+        "text": "……だが最近、館内で奇妙なことが起きている。",
+        "face": "serious"
+      },
+      {
+        "text": "1階の窓には、知らない丘が映る。",
+        "face": "serious",
+        "cut": "window"
+      },
+      {
+        "text": "2階のステージには、どこからか倒木が現れる。",
+        "face": "serious",
+        "cut": "log"
+      },
+      {
+        "text": "3階では、誰もいない席にメモが積もっていく。",
+        "face": "serious",
+        "cut": "memo"
+      },
+      {
+        "text": "原因は、館内の奥で眠っていた古い試作機らしい。勝手に動き出して、どこかとリンクをつなごうとしている。",
+        "face": "normal",
+        "cut": "device"
+      },
+      {
+        "text": "起動には、合言葉の空欄が3つ足りない。",
+        "face": "serious"
+      },
+      {
+        "text": "まずは、何が起きているのか探ってくれ。頼んだぞ。",
+        "face": "smile"
+      }
+    ],
+    "cuts": {
+      "window": "1F　窓に映る丘",
+      "log": "2F　ステージの倒木",
+      "memo": "3F　積もるメモ",
+      "device": "眠っていた試作機"
+    },
+    "button": "調査を始める",
+    "skip": "スキップ",
+    "tapHint": "タップで次へ"
+  },
+  "floormap": {
+    "heading": "TIB 館内マップ",
+    "sub": "異変が起きている場所を調べよ",
+    "available": "異変あり",
+    "locked": "未解放",
+    "qrHint": "ポスターのQRを読むか、フロアをタップ",
+    "footer": "3つの手がかりで、合言葉と事件の全容が分かる",
+    "solved": "調査済"
+  },
+  "puzzle": {
+    "inputPlaceholder": "答えを入力",
+    "submit": "回答する",
+    "wrong": "ちがうようだ……もう一度",
+    "hintButton": "ヒントを見る",
+    "hintLabel": "ヒント",
+    "revealButton": "答えを見る",
+    "revealedLabel": "答え",
+    "proceedAfterReveal": "手がかりを受け取る",
+    "imageNote": "ポスターと同じ図です",
+    "phenomenonLabel": "異変"
+  },
+  "solved": {
+    "flash": "正解！",
+    "cardLabel": "手がかりを入手",
+    "button": "記録を調べる"
+  },
+  "discovery": {
+    "label": "発見",
+    "factLabel": "多摩の事実",
+    "fragmentLabel": "記録の断片",
+    "mottoLabel": "合言葉",
+    "button": "調査記録へ",
+    "tibLabel": "TIBの調査メモ"
+  },
+  "record": {
+    "heading": "調査記録",
+    "progressSuffix": "調査済み",
+    "lockedNote": "まだ調べていない",
+    "mottoLabel": "試作機の合言葉",
+    "mottoTemplate": [
+      "{1F}",
+      "の",
+      "{2F}",
+      "を聞き、",
+      "{3F}",
+      "を開く"
+    ],
+    "button": "次の調査ポイントへ",
+    "completeButton": "事件の全容を解き明かす",
+    "fastForward": "（デモ用）残りの手がかりを早送り",
+    "rewardLabel": "コンプリート特典",
+    "reward": "全フロアを巡ると、多摩の協力店で使えるクーポンをプレゼント（予定）"
+  },
+  "goal": {
+    "label": "調査本部より",
+    "heading": "道の向こう側は、ここだ",
+    "button": "現実の多摩へ",
+    "chief": "今度は、俺も行く。"
+  },
+  "survey": {
+    "question": "多摩に行ってみたいと思いましたか？",
+    "scale": [
+      "まったく\n思わない",
+      "あまり\n思わない",
+      "どちらとも\nいえない",
+      "やや\n思う",
+      "とても\n思う"
+    ],
+    "thanks": "調査ありがとうございました",
+    "returning": "秒後に最初の画面へ戻ります"
+  },
+  "common": {
+    "restart": "最初から",
+    "idleConfirm": "最初の画面に戻りますか？",
+    "idleStay": "続ける",
+    "idleBack": "戻る",
+    "lockedToast": "このフロアはまだ調査できません",
+    "disclaimer": "この物語はフィクションです。多摩の数字・伝承・施設は実在のものです。"
+  },
+  "finale": {
+    "mottoHeading": "合言葉がそろった",
+    "letterLabel": "試作機に残された最後の記録",
+    "letter": [
+      "この装置を見つけた誰かへ。",
+      "8年前、私は多摩に帰った。大きな夢より先に、小さな「できた」を積み重ねるために。",
+      "多摩には、あったかく背中を押してくれる人と、試させてくれる暮らしがあった。",
+      "多摩で始めて、都心で広げる。都心で育てて、多摩で試す。",
+      "だから、もう片方の端は多摩につくった。道は、行き来できてはじめて道になる。"
+    ],
+    "signature": "道普請プロジェクト　桑原 結",
+    "chiefLabel": "本部長",
+    "chief": [
+      {
+        "text": "……8年前、あのステージで「まずは都心で結果を出せ」と言ったのは、俺だ。",
+        "face": "sad"
+      },
+      {
+        "text": "スタートアップは都心でしか育たない。ずっと、そう思い込んでいた。",
+        "face": "sad"
+      },
+      {
+        "text": "鼻を高くしていたのは、俺のほうだったんだな。",
+        "face": "sad"
+      },
+      {
+        "text": "彼女は逃げたんじゃない。ここからは見えない、道の向こう側をつくっていたんだ。",
+        "face": "normal"
+      },
+      {
+        "text": "……行こう。道を開くのは、今だ。",
+        "face": "smile"
+      }
+    ],
+    "openButton": "道を開く",
+    "opened": "TIBと多摩が、行き来できるようになった。",
+    "button": "調査本部より"
+  },
+  "characters": {
+    "chief": {
+      "name": "TIB調査本部長",
+      "image": "",
+      "_image説明": "イラストを画像に差し替える場合は assets/ 内のパス（例 assets/chara/chief.png）を入れる。空ならコードで描いたイラストを使う。"
+    }
+  },
+  "staff": {
+    "label": "特命（任意）",
+    "heading": "コミュニティマネージャーを探せ",
+    "text": "TIBのスタッフに「調査隊です」と声をかけると、本部長から預かった秘密の合言葉を教えてくれる。人と人をつなぐのが、彼らの仕事だ。",
+    "placeholder": "秘密の合言葉",
+    "submit": "照合",
+    "wrong": "合言葉がちがうようだ",
+    "done": "協力者の証を手に入れた",
+    "doneNote": "困ったら、またコミュニティマネージャーに声をかけよう。誰かを紹介してくれるかもしれない。"
+  },
+  "bridge": {
+    "question": "調査隊員、あなたに近いのはどっち？",
+    "choices": [
+      {
+        "id": "start",
+        "title": "まず、何かを始めてみたい",
+        "sub": "やりたいことを形にする、最初の一歩を探している"
+      },
+      {
+        "id": "test",
+        "title": "事業を試す場所を探している",
+        "sub": "実証やテストマーケティングのフィールドがほしい"
+      }
+    ],
+    "rechoose": "選び直す"
+  }
+}

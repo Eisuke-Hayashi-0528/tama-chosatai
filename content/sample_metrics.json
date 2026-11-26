@@ -1,0 +1,22 @@
+{
+  "_説明": "運営画面の「本番想定」表示用。試験導入3か月の想定値。",
+  "label": "試験導入3か月の想定値",
+  "participants": 300,
+  "qrScans": {
+    "1F": 300,
+    "2F": 268,
+    "3F": 240
+  },
+  "solved": 285,
+  "avgSolveSeconds": 74,
+  "hintRate": 0.42,
+  "completeRate": 0.8,
+  "surveyAverage": 4.1,
+  "visitIntentRate": 0.7,
+  "partners": 3,
+  "newsletterRate": 0.2,
+  "staffRate": 0.3,
+  "_newsletter説明": "メルマガ登録率・特命達成率の想定値（仮置き）。",
+  "choiceStart": 150,
+  "choiceTest": 90
+}

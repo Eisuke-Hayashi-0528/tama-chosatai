@@ -1,0 +1,26 @@
+{
+  "_説明": "フロアマップの表示内容。調査ポイントの謎は puzzles/*.json。",
+  "floors": [
+    {
+      "floor": "3F",
+      "facility": "SALON",
+      "point": "③",
+      "puzzleId": "3F",
+      "note": "空席にメモが積もる"
+    },
+    {
+      "floor": "2F",
+      "facility": "STAGE",
+      "point": "②",
+      "puzzleId": "2F",
+      "note": "ステージに倒木が現れる"
+    },
+    {
+      "floor": "1F",
+      "facility": "SQUARE",
+      "point": "①",
+      "puzzleId": "1F",
+      "note": "窓に知らない丘が映る"
+    }
+  ]
+}

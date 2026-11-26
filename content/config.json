@@ -1,0 +1,24 @@
+{
+  "_説明": "動作設定。秒数などはここで変更できます。",
+  "idleSeconds": 30,
+  "idleConfirmSeconds": 5,
+  "surveyReturnSeconds": 5,
+  "adminLongPressSeconds": 3,
+  "venueModeDefault": false,
+  "soundDefault": true,
+  "publicUrl": "https://example.com/tama-demo/",
+  "_publicUrl説明": "ポスターのQRが指すURL。公開URLが決まったら差し替え（末尾の / まで）。",
+  "demoFastForward": true,
+  "_demoFastForward説明": "調査記録に「（デモ用）残りの手がかりを早送り」ボタンを出す。本番はfalse。",
+  "bloom": true,
+  "newsletterUrl": "https://example.com/newsletter/",
+  "_newsletterUrl説明": "メルマガ登録フォームのURL（仮）。QRとボタンはこのURLに ?src=tama-demo を付けて開く。フォーム側でsrcごとに登録数を数えれば、この体験経由の登録数が分かる。",
+  "newsletterSrc": "tama-demo",
+  "staffCodes": [
+    "ツナグ",
+    "つなぐ",
+    "繋ぐ",
+    "tsunagu"
+  ],
+  "_staffCodes説明": "コミュニティマネージャーが教える「秘密の合言葉」。表記ゆれは自動でそろえる。"
+}

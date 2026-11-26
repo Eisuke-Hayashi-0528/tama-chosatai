@@ -1,0 +1,112 @@
+{
+  "_説明": "1F AR記録再生「足跡① 出発」。speaker: yui（結）/ system（調査隊員証の音声）。prop: notebook / photo / ticket。window: true で窓に多摩の丘が映る。",
+  "floor": "1F",
+  "footprint": "足跡①「出発」",
+  "when": "2年前",
+  "place": "TIB 1F",
+  "recLabel": "REC ● 2年前 ／ TIB 1F",
+  "title": "記録再生モード",
+  "lead": "1Fのポスターにカメラを向けると、この場所に残された2年前の記録が再生される。",
+  "speakerName": "桑原 結",
+  "speakerSub": "2年前の記録",
+  "systemName": "調査隊員証",
+  "beats": [
+    {
+      "speaker": "system",
+      "text": "記録を検出。……2年前のTIB 1F。再生します。"
+    },
+    {
+      "speaker": "yui",
+      "face": "serious",
+      "text": "……人は多い。お金も集まる。でも、ここには試す余白がない。",
+      "prop": "notebook"
+    },
+    {
+      "speaker": "yui",
+      "face": "normal",
+      "text": "大きく育てる前に、まず小さく試したい。暮らしている人の声を、聞きながら。",
+      "prop": "notebook"
+    },
+    {
+      "speaker": "yui",
+      "face": "soft",
+      "text": "……おばあちゃん。高尾の杉の話、覚えてる？",
+      "prop": "photo"
+    },
+    {
+      "speaker": "yui",
+      "face": "soft",
+      "text": "「大きな杉だって、話を聞けば道をあけてくれる」",
+      "prop": "photo",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "広くて、安くて、近くて、暮らしがある。……多摩だ。",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "serious",
+      "text": "まずは都心で、って言われたけど。なら、多摩で結果をつくってくる。",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "この装置の片方は、ここに置いていくね。いつか、道がつながるように。",
+      "prop": "ticket",
+      "window": true
+    },
+    {
+      "speaker": "system",
+      "text": "記録はここで途切れている。",
+      "end": true
+    }
+  ],
+  "result": {
+    "heading": "足跡①「出発」を記録した",
+    "learned": [
+      "Y.K.は桑原 結。多摩（八王子）で育った起業家だった",
+      "都心には「試す余白」がないと考え、多摩を選んだ",
+      "装置の片方をTIBに残し、片道切符で多摩へ向かった"
+    ],
+    "fact": "多摩の商業地の地価は区部の約1/5。丸の内から中央線一本・約40分。",
+    "continue": "調査を続ける",
+    "replay": "もう一度再生",
+    "continueUrl": "../?spot=1F"
+  },
+  "props": {
+    "notebook": {
+      "title": "場所選びノート",
+      "lines": [
+        "都心　人◎　余白 ×",
+        "地方　余白◎　遠い ×",
+        "多摩　広い・安い・近い",
+        "　　　暮らしがある → ◎"
+      ]
+    },
+    "photo": {
+      "caption": "高尾山　おばあちゃんと"
+    },
+    "ticket": {
+      "from": "東京",
+      "to": "八王子",
+      "kind": "片道",
+      "line": "JR中央線"
+    }
+  },
+  "characterImages": {
+    "normal": "chara/yui-normal.webp",
+    "smile": "chara/yui-smile.webp",
+    "serious": "chara/yui-serious.webp",
+    "soft": "chara/yui-soft.webp",
+    "normal-open": "chara/yui-normal-open.webp",
+    "smile-open": "chara/yui-smile-open.webp",
+    "serious-open": "chara/yui-serious-open.webp",
+    "soft-open": "chara/yui-soft-open.webp"
+  },
+  "_characterImages説明": "結の立ち絵を画像に差し替える場合、表情ごとのPNG（背景透過・縦2:3）を public/ar/chara/ に置き、{\"normal\":\"chara/yui-normal.png\",\"smile\":\"chara/yui-smile.png\",...} のように書く。口パク用に \"normal-open\" など \"-open\" 付きも置ける。空ならコードで描いたイラストを使う。",
+  "imageNote": "イメージ"
+}
