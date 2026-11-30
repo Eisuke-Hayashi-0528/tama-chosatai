@@ -494,8 +494,8 @@ export class World {
 
     const defs = [
       { id: '1F', name: 'SQUARE', jp: '①' },
-      { id: '2F', name: 'STAGE', jp: '②' },
-      { id: '3F', name: 'SALON', jp: '③' }
+      { id: '2F', name: 'TIB FAB', jp: '②' },
+      { id: '3F', name: 'CAFE', jp: '③' }
     ];
     const slabMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
     const propMat = new THREE.MeshStandardMaterial({ color: COL.mint, roughness: 0.6 });

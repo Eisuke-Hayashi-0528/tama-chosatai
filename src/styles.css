@@ -3220,3 +3220,29 @@ h2 {
   border: 1.5px solid rgba(125, 255, 208, 0.6);
   box-shadow: 0 0 18px rgba(125, 255, 208, 0.25);
 }
+
+.search-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--mint);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 14px;
+}
+.ar-cta {
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  background: #0b1e22;
+  color: #7dffd0;
+  box-shadow: 0 5px 0 #05100f, 0 0 22px rgba(125, 255, 208, 0.35);
+}
+.ar-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--teal-2);
+  margin-top: -6px;
+}

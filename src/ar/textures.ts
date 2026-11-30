@@ -148,7 +148,7 @@ export function hillsTexture() {
 }
 
 // ---- 小道具：ノート / 写真 / 切符 ----
-export function notebookTexture(title: string, lines: string[]) {
+export function notebookTexture(title: string, lines: string[], highlight = -1) {
   const c = document.createElement('canvas');
   c.width = 640;
   c.height = 480;
@@ -172,17 +172,19 @@ export function notebookTexture(title: string, lines: string[]) {
   g.fillStyle = '#2A2230';
   g.font = `900 40px ${FONT}`;
   g.fillText(title, 90, 74);
-  g.font = `700 36px ${FONT}`;
+  g.font = `700 ${lines.some((l) => l.length > 14) ? 28 : 36}px ${FONT}`;
   lines.forEach((l, i) => {
-    g.fillStyle = i >= 2 ? '#1F6B38' : '#2A2230';
+    g.fillStyle = i === highlight || i === highlight + 1 ? '#1F6B38' : '#2A2230';
     g.fillText(l, 90, 160 + i * 64);
   });
-  // 多摩に◎の丸囲み
-  g.strokeStyle = '#E8735A';
-  g.lineWidth = 5;
-  g.beginPath();
-  g.ellipse(170, 274, 90, 36, -0.05, 0, Math.PI * 2);
-  g.stroke();
+  // 強調したい行に丸囲み
+  if (highlight >= 0) {
+    g.strokeStyle = '#E8735A';
+    g.lineWidth = 5;
+    g.beginPath();
+    g.ellipse(170, 146 + highlight * 64, 90, 36, -0.05, 0, Math.PI * 2);
+    g.stroke();
+  }
   return tex(c);
 }
 
@@ -305,4 +307,127 @@ function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number,
   g.arcTo(x, y + h, x, y, r);
   g.arcTo(x, y, x + w, y, r);
   g.closePath();
+}
+
+// 窓に映る景色：工場と畑（2F）
+export function factoryTexture() {
+  const W = 1024,
+    H = 640;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d')!;
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#A9D8EE');
+  sky.addColorStop(0.6, '#F3EBD3');
+  sky.addColorStop(1, '#EAD8B8');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, W, H);
+  // 遠くの山
+  g.fillStyle = '#8DB3A8';
+  g.beginPath();
+  g.moveTo(0, 330);
+  for (let x = 0; x <= W; x += 16) g.lineTo(x, 300 - Math.sin(x * 0.007) * 40 - Math.sin(x * 0.02) * 12);
+  g.lineTo(W, H);
+  g.lineTo(0, H);
+  g.fill();
+  // 工場（のこぎり屋根）
+  g.fillStyle = '#D9DEE0';
+  g.fillRect(80, 300, 520, 170);
+  g.fillStyle = '#B9C3C7';
+  for (let i = 0; i < 6; i++) {
+    g.beginPath();
+    g.moveTo(80 + i * 86, 300);
+    g.lineTo(80 + i * 86 + 60, 250);
+    g.lineTo(80 + i * 86 + 86, 300);
+    g.fill();
+  }
+  g.fillStyle = '#7F8D93';
+  g.fillRect(500, 180, 34, 130);
+  g.fillStyle = '#9FB7C4';
+  for (let i = 0; i < 8; i++) g.fillRect(100 + i * 60, 360, 36, 26);
+  g.fillStyle = '#F08A3C';
+  g.fillRect(280, 410, 120, 60);
+  // 畑
+  g.fillStyle = '#8CC26F';
+  g.fillRect(0, 470, W, H - 470);
+  for (let r = 0; r < 8; r++) {
+    g.strokeStyle = r % 2 ? '#6FA855' : '#7DB563';
+    g.lineWidth = 9;
+    g.beginPath();
+    g.moveTo(600, 480 + r * 20);
+    g.lineTo(W, 470 + r * 22);
+    g.stroke();
+  }
+  // 国道の車
+  g.fillStyle = '#9A9A9A';
+  g.fillRect(0, 462, W, 10);
+  g.fillStyle = '#3DB166';
+  g.fillRect(660, 440, 90, 26);
+  g.fillStyle = '#FFFFFF';
+  g.fillRect(760, 444, 60, 22);
+  return tex(c);
+}
+
+// 窓に映る景色：公園と町（3F・立川）
+export function townTexture() {
+  const W = 1024,
+    H = 640;
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d')!;
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#F8C99B');
+  sky.addColorStop(0.5, '#F9E4C4');
+  sky.addColorStop(1, '#E7EFD9');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, W, H);
+  const sun = g.createRadialGradient(820, 240, 10, 820, 240, 180);
+  sun.addColorStop(0, 'rgba(255,236,200,1)');
+  sun.addColorStop(1, 'rgba(255,236,200,0)');
+  g.fillStyle = sun;
+  g.fillRect(0, 0, W, H);
+  // 町並み
+  const blds = [[40, 260, 90], [140, 300, 70], [220, 220, 80], [310, 280, 100], [420, 240, 70], [500, 300, 90]];
+  blds.forEach(([x, y, w]) => {
+    g.fillStyle = '#C9C3BD';
+    g.fillRect(x, y, w, 420 - y);
+    g.fillStyle = '#F4E3B8';
+    for (let yy = y + 14; yy < 400; yy += 26) for (let xx = x + 10; xx < x + w - 10; xx += 22) g.fillRect(xx, yy, 10, 12);
+  });
+  // 公園の芝生と木
+  g.fillStyle = '#9CCB7E';
+  g.beginPath();
+  g.moveTo(0, 430);
+  g.quadraticCurveTo(500, 380, W, 420);
+  g.lineTo(W, H);
+  g.lineTo(0, H);
+  g.fill();
+  for (let i = 0; i < 9; i++) {
+    const x = 560 + i * 52,
+      y = 410 + (i % 3) * 14;
+    g.fillStyle = '#6B4A35';
+    g.fillRect(x - 4, y, 8, 30);
+    g.fillStyle = i % 2 ? '#4E9A5A' : '#5DAA63';
+    g.beginPath();
+    g.arc(x, y - 4, 26, 0, Math.PI * 2);
+    g.fill();
+  }
+  // 家族のシルエット
+  g.fillStyle = '#3A3240';
+  [[200, 470, 16], [230, 478, 12], [258, 470, 16]].forEach(([x, y, r]) => {
+    g.beginPath();
+    g.arc(x, y, r * 0.55, 0, Math.PI * 2);
+    g.fill();
+    g.fillRect(x - r * 0.5, y + r * 0.5, r, r * 2.4);
+  });
+  // モノレール
+  g.fillStyle = '#B8B8B8';
+  g.fillRect(0, 200, W, 8);
+  g.fillStyle = '#FFFFFF';
+  g.fillRect(120, 176, 220, 24);
+  g.fillStyle = '#F08A3C';
+  g.fillRect(120, 192, 220, 6);
+  return tex(c);
 }

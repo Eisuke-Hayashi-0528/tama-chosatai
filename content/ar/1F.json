@@ -1,15 +1,56 @@
 {
-  "_説明": "1F AR記録再生「足跡① 出発」。speaker: yui（結）/ system（調査隊員証の音声）。prop: notebook / photo / ticket。window: true で窓に多摩の丘が映る。",
+  "title": "記録再生モード",
+  "speakerName": "桑原 結",
+  "systemName": "調査隊員証",
+  "characterImages": {
+    "normal": "chara/yui-normal.webp",
+    "smile": "chara/yui-smile.webp",
+    "serious": "chara/yui-serious.webp",
+    "soft": "chara/yui-soft.webp",
+    "normal-open": "chara/yui-normal-open.webp",
+    "smile-open": "chara/yui-smile-open.webp",
+    "serious-open": "chara/yui-serious-open.webp",
+    "soft-open": "chara/yui-soft-open.webp"
+  },
+  "imageNote": "イメージ",
+  "_説明": "AR記録再生の台本。speaker: yui（結）／system（調査隊員証）／voice（声だけの人物。name に名前）。prop は props の id。window: true で窓（ポスターの3D画像の部分）に景色が映る。",
   "floor": "1F",
   "footprint": "足跡①「出発」",
   "when": "2年前",
   "place": "TIB 1F",
   "recLabel": "REC ● 2年前 ／ TIB 1F",
-  "title": "記録再生モード",
-  "lead": "1Fのポスターにカメラを向けると、この場所に残された2年前の記録が再生される。",
-  "speakerName": "桑原 結",
+  "lead": "1Fのポスターや丸い印にカメラを向けると、この場所に残された2年前の記録が再生される。",
   "speakerSub": "2年前の記録",
-  "systemName": "調査隊員証",
+  "window": "hills",
+  "poster": "poster-1F.jpg",
+  "target": "targets-1F.mind",
+  "props": [
+    {
+      "id": "note",
+      "kind": "note",
+      "title": "やりたいことノート",
+      "lines": [
+        "資金調達？ 急成長？",
+        "……自分に向いてる？",
+        "まず、確かめたい",
+        "ゆっくり考えられる場所で"
+      ],
+      "highlight": 2
+    },
+    {
+      "id": "photo",
+      "kind": "photo",
+      "caption": "高尾山　おばあちゃんと"
+    },
+    {
+      "id": "ticket",
+      "kind": "ticket",
+      "from": "東京",
+      "to": "立川",
+      "kindLabel": "片道",
+      "line": "JR中央線"
+    }
+  ],
   "beats": [
     {
       "speaker": "system",
@@ -18,14 +59,20 @@
     {
       "speaker": "yui",
       "face": "serious",
-      "text": "……人は多い。お金も集まる。でも、ここには試す余白がない。",
-      "prop": "notebook"
+      "text": "みんな、すごいな。資金調達、急成長……。",
+      "prop": "note"
+    },
+    {
+      "speaker": "yui",
+      "face": "soft",
+      "text": "私、本当に起業に向いてるのかな。",
+      "prop": "note"
     },
     {
       "speaker": "yui",
       "face": "normal",
-      "text": "大きく育てる前に、まず小さく試したい。暮らしている人の声を、聞きながら。",
-      "prop": "notebook"
+      "text": "大きく育てる前に、まず確かめたい。せかされずに、ゆっくり考えられる場所で。",
+      "prop": "note"
     },
     {
       "speaker": "yui",
@@ -43,19 +90,13 @@
     {
       "speaker": "yui",
       "face": "smile",
-      "text": "広くて、安くて、近くて、暮らしがある。……多摩だ。",
-      "window": true
-    },
-    {
-      "speaker": "yui",
-      "face": "serious",
-      "text": "まずは都心で、って言われたけど。なら、多摩で結果をつくってくる。",
+      "text": "都心から電車で一本。自然があって、あったかい人がいる。……多摩だ。",
       "window": true
     },
     {
       "speaker": "yui",
       "face": "smile",
-      "text": "この装置の片方は、ここに置いていくね。いつか、道がつながるように。",
+      "text": "この装置の片方は、ここに置いていくね。いつか、多摩のエールが届くように。",
       "prop": "ticket",
       "window": true
     },
@@ -68,45 +109,14 @@
   "result": {
     "heading": "足跡①「出発」を記録した",
     "learned": [
-      "Y.K.は桑原 結。多摩（八王子）で育った起業家だった",
-      "都心には「試す余白」がないと考え、多摩を選んだ",
-      "装置の片方をTIBに残し、片道切符で多摩へ向かった"
+      "Y.K.は桑原 結。多摩で育った",
+      "結も「自分は起業に向いているのか」と迷っていた",
+      "確かめる場所として、多摩を選んだ"
     ],
-    "fact": "多摩の商業地の地価は区部の約1/5。丸の内から中央線一本・約40分。",
-    "continue": "調査を続ける",
+    "factLabel": "多摩の魅力",
+    "fact": "都心から電車で一本。商業地の地価は区部の約1/5。自然や公園があり、家族で暮らしやすい。",
+    "continue": "調査記録へ",
     "replay": "もう一度再生",
-    "continueUrl": "../?spot=1F"
-  },
-  "props": {
-    "notebook": {
-      "title": "場所選びノート",
-      "lines": [
-        "都心　人◎　余白 ×",
-        "地方　余白◎　遠い ×",
-        "多摩　広い・安い・近い",
-        "　　　暮らしがある → ◎"
-      ]
-    },
-    "photo": {
-      "caption": "高尾山　おばあちゃんと"
-    },
-    "ticket": {
-      "from": "東京",
-      "to": "八王子",
-      "kind": "片道",
-      "line": "JR中央線"
-    }
-  },
-  "characterImages": {
-    "normal": "chara/yui-normal.webp",
-    "smile": "chara/yui-smile.webp",
-    "serious": "chara/yui-serious.webp",
-    "soft": "chara/yui-soft.webp",
-    "normal-open": "chara/yui-normal-open.webp",
-    "smile-open": "chara/yui-smile-open.webp",
-    "serious-open": "chara/yui-serious-open.webp",
-    "soft-open": "chara/yui-soft-open.webp"
-  },
-  "_characterImages説明": "結の立ち絵を画像に差し替える場合、表情ごとのPNG（背景透過・縦2:3）を public/ar/chara/ に置き、{\"normal\":\"chara/yui-normal.png\",\"smile\":\"chara/yui-smile.png\",...} のように書く。口パク用に \"normal-open\" など \"-open\" 付きも置ける。空ならコードで描いたイラストを使う。",
-  "imageNote": "イメージ"
+    "continueUrl": "../#record"
+  }
 }

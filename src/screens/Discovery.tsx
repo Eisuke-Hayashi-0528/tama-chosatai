@@ -98,29 +98,41 @@ export function Discovery({ puzzle, clues, onNext }: { puzzle: Puzzle; clues: st
         </div>
       )}
 
-      {puzzle.ar && (
-        <a className="ar-link pop-in" style={{ animationDelay: '2s' }} href={puzzle.ar.url}>
-          <Icon name="search" size={18} />
-          {puzzle.ar.label}
-        </a>
-      )}
-
       <div className="motto-box" style={{ animationDelay: '2.4s' }}>
         <span className="label">{d.mottoLabel}</span>
         <Motto clues={clues} fresh={puzzle.id} />
       </div>
 
-      <button
-        className="btn btn-big pop-in"
-        style={{ animationDelay: '2.6s' }}
-        onClick={() => {
-          sfx.tap();
-          onNext();
-        }}
-      >
-        {d.button}
-        <Icon name="arrow" />
-      </button>
+      {puzzle.ar ? (
+        <>
+          <a className="btn btn-big btn-glow pop-in ar-cta" style={{ animationDelay: '2.6s' }} href={puzzle.ar.url} onClick={() => sfx.tap()}>
+            <Icon name="search" />
+            {d.arButton}
+          </a>
+          <small className="ar-note">{d.arNote}</small>
+          <button
+            className="link-btn"
+            onClick={() => {
+              sfx.tap();
+              onNext();
+            }}
+          >
+            {d.button}（ARを見ずに進む）
+          </button>
+        </>
+      ) : (
+        <button
+          className="btn btn-big pop-in"
+          style={{ animationDelay: '2.6s' }}
+          onClick={() => {
+            sfx.tap();
+            onNext();
+          }}
+        >
+          {d.button}
+          <Icon name="arrow" />
+        </button>
+      )}
       {toast && (
         <div className="clue-toast">
           <Icon name="check" size={18} stroke={3} /> 「{puzzle.clueName || puzzle.title}」を調査記録に追加

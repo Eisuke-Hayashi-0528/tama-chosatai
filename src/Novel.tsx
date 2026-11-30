@@ -96,7 +96,10 @@ export function Novel({
   const full = line.text;
   const typing = n < full.length;
   const last = idx === lines.length - 1;
-  const img = resolveAsset(C.story.characters?.chief?.image || '');
+  const chief: any = C.story.characters?.chief || {};
+  const faceKey = ((line as any)?.face as string) || 'normal';
+  // 表情ごとの画像（images.normal など）→ 1枚の画像（image）→ コードで描いたイラスト の順に使う
+  const img = resolveAsset((chief.images && (chief.images[faceKey] || chief.images.normal)) || chief.image || '');
 
   useEffect(() => {
     if (!intro) return;
@@ -145,7 +148,7 @@ export function Novel({
       )}
 
       <div className={`novel-chara ${intro ? 'hidden' : ''}`}>
-        {img?.url ? <img src={img.url} alt={speaker} /> : <Chief face={(line.face as Face) || 'normal'} talking={!intro && typing} />}
+        {img?.url ? <img src={img.url} alt={speaker} /> : img?.svg ? <div className="chara-svg" dangerouslySetInnerHTML={{ __html: img.svg }} /> : <Chief face={(line.face as Face) || 'normal'} talking={!intro && typing} />}
       </div>
 
       {cuts && shownCuts.length > 0 && (

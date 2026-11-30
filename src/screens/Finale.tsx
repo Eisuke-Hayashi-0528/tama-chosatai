@@ -11,10 +11,10 @@ export function Finale({ onOpened, onNext }: { onOpened: () => void; onNext: () 
   const [step, setStep] = useState(0);
   const all = FLOOR_IDS.map((id) => puzzles[id]?.clueId).filter(Boolean) as string[];
   useEffect(() => {
-    if (step === 3) {
+    if (step === 4) {
       onOpened();
       sfx.correct();
-      const t = window.setTimeout(() => setStep(4), 2600);
+      const t = window.setTimeout(() => setStep(5), 2600);
       return () => window.clearTimeout(t);
     }
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -35,7 +35,8 @@ export function Finale({ onOpened, onNext }: { onOpened: () => void; onNext: () 
           </button>
         </article>
       )}
-      {step === 1 && (
+      {step === 1 && <Novel lines={(f as any).twist} speaker={C.story.characters.chief.name} finishLabel="装置に残された記録を読む" onDone={next} dark />}
+      {step === 2 && (
         <article className="letter pop-in" key="letter">
           <span className="label">{f.letterLabel}</span>
           <div className="letter-body">
@@ -53,11 +54,11 @@ export function Finale({ onOpened, onNext }: { onOpened: () => void; onNext: () 
           </button>
         </article>
       )}
-      {step === 2 && <Novel lines={f.chief} speaker={C.story.characters.chief.name} finishLabel={f.openButton} onDone={next} dark />}
-      {step >= 3 && (
+      {step === 3 && <Novel lines={f.chief} speaker={C.story.characters.chief.name} finishLabel={f.openButton} onDone={next} dark />}
+      {step >= 4 && (
         <div className="opened">
           <p className="opened-text">{f.opened}</p>
-          {step === 4 && (
+          {step === 5 && (
             <button className="btn btn-big pop-in" onClick={onNext}>
               {f.button} <Icon name="arrow" />
             </button>

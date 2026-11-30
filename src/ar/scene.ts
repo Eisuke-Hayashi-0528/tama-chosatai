@@ -61,7 +61,14 @@ const HERO = { cx: 0, cy: (794 - 522) / 1124, w: 984 / 1124, h: 420 / 1124 };
 // 結が立つ高さ（ポスターの中ほど。頭がポスターの上端より下に収まる）
 const STAND_Y = -0.2;
 
-type PropName = 'notebook' | 'photo' | 'ticket';
+type PropName = string;
+// 小道具を置く位置（ポスター座標）。props の順番で埋める
+const PROP_SLOTS = [
+  { w: 0.34, h: 0.255, x: -0.4, y: 0.5, rz: 0.06 },
+  { w: 0.26, h: 0.3, x: 0.4, y: 0.52, rz: -0.08 },
+  { w: 0.34, h: 0.16, x: 0.38, y: 0.28, rz: -0.05 },
+  { w: 0.34, h: 0.255, x: -0.4, y: 0.22, rz: 0.04 }
+];
 
 export class RecordScene {
   root = new THREE.Group();
@@ -86,7 +93,7 @@ export class RecordScene {
   private dust: THREE.Points;
   private presence = 0; // 全体の出現度合い
 
-  constructor(yuiTex: Map<string, THREE.Texture>, tex: { hills: THREE.Texture; ring: THREE.Texture; props: Record<PropName, THREE.Texture> }) {
+  constructor(yuiTex: Map<string, THREE.Texture>, tex: { hills: THREE.Texture; ring: THREE.Texture; props: { id: string; tex: THREE.Texture; aspect: number }[] }) {
     this.yuiTex = yuiTex;
 
     // 窓（ポスターの3D画像の部分に、多摩の丘が映る）
@@ -138,7 +145,7 @@ export class RecordScene {
 
     // 小道具（結の横に浮かぶ記録）
     const mk = (name: PropName, w: number, h: number, x: number, y: number, rz: number) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), holoMaterial(tex.props[name], 0.12));
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), holoMaterial(tex.props.find((p) => p.id === name)!.tex, 0.12));
       m.position.set(x, y, 0.2);
       m.rotation.set(0, x > 0 ? -0.25 : 0.25, rz);
       m.userData.base = m.position.clone();
@@ -146,9 +153,10 @@ export class RecordScene {
       this.root.add(m);
       this.props.set(name, m);
     };
-    mk('notebook', 0.34, 0.255, -0.4, 0.5, 0.06);
-    mk('photo', 0.24, 0.28, 0.4, 0.52, -0.08);
-    mk('ticket', 0.34, 0.16, 0.38, 0.3, -0.05);
+    tex.props.forEach((p, i) => {
+      const s = PROP_SLOTS[i % PROP_SLOTS.length];
+      mk(p.id, s.w, s.w / p.aspect, s.x, s.y, s.rz);
+    });
 
     // 舞う光の粒
     const N = 120;

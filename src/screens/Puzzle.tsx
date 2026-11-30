@@ -82,6 +82,12 @@ export function PuzzleScreen({ puzzle, onSolvedStage, onDone }: { puzzle: Puzzle
             </span>
           </div>
         )}
+        {puzzle.search && (
+          <div className="search-hint">
+            <Icon name="pin" size={16} />
+            {puzzle.search}
+          </div>
+        )}
         <div className="puzzle-figure">
           {img?.svg && <div className="svg-wrap" dangerouslySetInnerHTML={{ __html: img.svg }} />}
           {img?.url && <img src={img.url} alt="" />}

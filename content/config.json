@@ -6,7 +6,7 @@
   "adminLongPressSeconds": 3,
   "venueModeDefault": false,
   "soundDefault": true,
-  "publicUrl": "https://example.com/tama-demo/",
+  "publicUrl": "https://eisuke-hayashi-0528.github.io/tama-chosatai/",
   "_publicUrl説明": "ポスターのQRが指すURL。公開URLが決まったら差し替え（末尾の / まで）。",
   "demoFastForward": true,
   "_demoFastForward説明": "調査記録に「（デモ用）残りの手がかりを早送り」ボタンを出す。本番はfalse。",

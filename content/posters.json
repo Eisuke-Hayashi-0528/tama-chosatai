@@ -1,7 +1,7 @@
 {
   "_説明": "A3ポスター（posters/index.html）の文言。",
   "series": "TIB 館内調査ポイント",
-  "footer": "3つの手がかりで、合言葉と事件の全容が分かる",
+  "footer": "丸い印にスマホをかざすと、ここで起きたことが見られる",
   "qrLabel": "スマホで読み取って調査開始",
   "posters": [
     {
@@ -9,22 +9,22 @@
       "facility": "SQUARE",
       "point": "①",
       "headline": "窓に、知らない丘が映る。",
-      "body": "試作機の起動記録が見つかった。最初のリンク先はどこだ？",
+      "body": "装置の起動記録が見つかった。エールの送り元はどこだ？",
       "comingSoon": false
     },
     {
       "floor": "2F",
-      "facility": "STAGE",
+      "facility": "TIB FAB",
       "point": "②",
-      "headline": "ステージに、倒木が現れた。",
-      "body": "倒木に刻まれた言葉に、耳を傾けよ。",
+      "headline": "3Dプリンタが、ひとりでに動いた。",
+      "body": "出力された部品に刻まれた言葉に、耳を傾けよ。",
       "comingSoon": false
     },
     {
       "floor": "3F",
-      "facility": "SALON",
+      "facility": "CAFE",
       "point": "③",
-      "headline": "空席に、メモが積もっていく。",
+      "headline": "空席に、相談メモが積もっていく。",
       "body": "メモに描かれた参道。杉は何をしたのか？",
       "comingSoon": false
     }

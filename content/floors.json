@@ -3,24 +3,24 @@
   "floors": [
     {
       "floor": "3F",
-      "facility": "SALON",
+      "facility": "CAFE",
       "point": "③",
       "puzzleId": "3F",
-      "note": "空席にメモが積もる"
+      "note": "相談メモが積もる席を探せ"
     },
     {
       "floor": "2F",
-      "facility": "STAGE",
+      "facility": "TIB FAB",
       "point": "②",
       "puzzleId": "2F",
-      "note": "ステージに倒木が現れる"
+      "note": "ひとりでに動いたプリンタを探せ"
     },
     {
       "floor": "1F",
       "facility": "SQUARE",
       "point": "①",
       "puzzleId": "1F",
-      "note": "窓に知らない丘が映る"
+      "note": "丘が映る窓辺を探せ"
     }
   ]
 }

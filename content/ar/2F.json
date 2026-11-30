@@ -1,0 +1,112 @@
+{
+  "title": "記録再生モード",
+  "speakerName": "桑原 結",
+  "systemName": "調査隊員証",
+  "characterImages": {
+    "normal": "chara/yui-normal.webp",
+    "smile": "chara/yui-smile.webp",
+    "serious": "chara/yui-serious.webp",
+    "soft": "chara/yui-soft.webp",
+    "normal-open": "chara/yui-normal-open.webp",
+    "smile-open": "chara/yui-smile-open.webp",
+    "serious-open": "chara/yui-serious-open.webp",
+    "soft-open": "chara/yui-soft-open.webp"
+  },
+  "imageNote": "イメージ",
+  "_説明": "AR記録再生の台本。speaker: yui（結）／system（調査隊員証）／voice（声だけの人物。name に名前）。prop は props の id。window: true で窓（ポスターの3D画像の部分）に景色が映る。",
+  "floor": "2F",
+  "footprint": "足跡②「仲間」",
+  "when": "1年前",
+  "place": "TIB 2F　TIB FAB",
+  "recLabel": "REC ● 1年前 ／ TIB 2F TIB FAB",
+  "lead": "2FのTIB FABのポスターや丸い印にカメラを向けると、1年前の記録が再生される。",
+  "speakerSub": "1年前の記録",
+  "window": "factory",
+  "poster": "poster-2F.jpg",
+  "target": "targets-2F.mind",
+  "props": [
+    {
+      "id": "fail",
+      "kind": "note",
+      "title": "試作メモ #12",
+      "lines": [
+        "部品、また割れた",
+        "ひとりじゃ、ここまで？",
+        "……向いてないのかも"
+      ],
+      "highlight": -1
+    },
+    {
+      "id": "plan",
+      "kind": "note",
+      "title": "部品の図面",
+      "lines": [
+        "試作：TIB FAB",
+        "量産：瑞穂町の工場",
+        "試験：青梅の畑"
+      ],
+      "highlight": 0
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "system",
+      "text": "記録を検出。……1年前のTIB 2F、TIB FAB。再生します。"
+    },
+    {
+      "speaker": "yui",
+      "face": "serious",
+      "text": "部品、また割れた……。ひとりじゃ、ここまでかな。",
+      "prop": "fail"
+    },
+    {
+      "speaker": "yui",
+      "face": "soft",
+      "text": "やっぱり私、向いてないのかも。",
+      "prop": "fail"
+    },
+    {
+      "speaker": "voice",
+      "name": "工場の社長（瑞穂町）",
+      "text": "空いてるラインなら使いなよ。うちも、新しいことをやってみたかったんだ。",
+      "window": true
+    },
+    {
+      "speaker": "voice",
+      "name": "農家さん（青梅）",
+      "text": "試すなら、うちの畑でやればいい。土は正直だよ。",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "向いてるかどうかは、やってみてから決めればいいんだ。",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "normal",
+      "text": "試作はここ、TIB FABで。つくるのと試すのは、多摩で。行ったり来たりすればいい。",
+      "prop": "plan",
+      "window": true
+    },
+    {
+      "speaker": "system",
+      "text": "記録はここで途切れている。",
+      "end": true
+    }
+  ],
+  "result": {
+    "heading": "足跡②「仲間」を記録した",
+    "learned": [
+      "結は「向いてないのかも」と一度くじけかけた",
+      "多摩には、試させてくれる人がいた",
+      "TIB FABでつくり、多摩で試す。二つの場所を行き来していた"
+    ],
+    "factLabel": "多摩の魅力",
+    "fact": "多摩の工場は都内の事業所数の約18%なのに、製造品出荷額は約58%。試させてくれる、つくる力がある。",
+    "continue": "調査記録へ",
+    "replay": "もう一度再生",
+    "continueUrl": "../#record"
+  }
+}

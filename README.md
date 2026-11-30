@@ -85,3 +85,20 @@ Artifact上ではURLのクエリが使えないため、`#admin`（運営画面�
 ## GitHub Pages での公開
 
 `.github/workflows/pages.yml` が、`main` ブランチに push するたびにビルドして公開します。初回だけ、GitHub のリポジトリ設定 → Pages → Source を「GitHub Actions」にしてください。
+
+## 絵の差し替え（ChatGPTなどで作った画像を入れる）
+
+| 差し替えるもの | 置き場所 | 設定するファイル |
+| --- | --- | --- |
+| 本部長（表情ごと） | `assets/chara/chief-normal.png` など（背景透過PNG） | `content/story.json` の `characters.chief.images`（`normal`・`serious`・`smile`・`sad`） |
+| 結（ARの立ち絵） | `public/ar/chara/yui-normal.webp` など（背景透過、縦2:3） | `content/ar/1F.json`〜`3F.json` の `characterImages`（口を開けた版は `normal-open` など） |
+| 各フロアの謎の図 | `assets/puzzles/1F_main.svg` など（PNGでも可） | `content/puzzles/1F.json` などの `image` |
+| ポスター | `posters/` で生成。デザインを変えたら、ARの認識用データ（`public/ar/targets-1F.mind` など）を作り直す | `content/posters.json` |
+
+AIで作った画像には、画面の隅に小さく「イメージ」と表示します（ARは自動で表示）。
+
+## AR記録再生（3フロア）
+
+- `ar/?floor=1F`・`ar/?floor=2F`・`ar/?floor=3F`。本編の各フロアの「発見」画面にボタンがあります
+- 台詞・表情・小道具・窓に映る景色（`hills`／`factory`／`town`）：`content/ar/1F.json`〜`3F.json`
+- 再生が終わると「調査記録へ」で本編に戻ります（`../#record`）

@@ -25,6 +25,7 @@ const params = new URLSearchParams(location.search);
   const h = decodeURIComponent(location.hash.replace(/^#/, ''));
   if (h === 'admin') params.set('admin', '1');
   else if (h === 'reset') params.set('reset', '1');
+  else if (h === 'record') params.set('screen', 'record');
   else if (h === 'venue') params.set('venue', 'hachioji');
   else if (h === 'venue-off') params.set('venue', 'off');
   else if (/^spot-/i.test(h)) params.set('spot', h.slice(5));
@@ -116,12 +117,13 @@ export function App({ initial }: { initial?: HotState }) {
     }
     const spot = params.get('spot');
     if (params.get('admin') === '1') go('admin');
+    else if (params.get('screen') === 'record') go('record');
     else if (spot && FLOOR_IDS.includes(spot.toUpperCase())) {
       startSession();
       openSpot(spot.toUpperCase(), 'qr');
     }
     // パラメータはURLから消しておく（再読込で二重計測しない）
-    if (location.search) {
+    if (location.search || location.hash) {
       try {
         history.replaceState(null, '', location.pathname);
       } catch {

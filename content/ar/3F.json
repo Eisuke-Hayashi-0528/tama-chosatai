@@ -1,0 +1,120 @@
+{
+  "title": "記録再生モード",
+  "speakerName": "桑原 結",
+  "systemName": "調査隊員証",
+  "characterImages": {
+    "normal": "chara/yui-normal.webp",
+    "smile": "chara/yui-smile.webp",
+    "serious": "chara/yui-serious.webp",
+    "soft": "chara/yui-soft.webp",
+    "normal-open": "chara/yui-normal-open.webp",
+    "smile-open": "chara/yui-smile-open.webp",
+    "serious-open": "chara/yui-serious-open.webp",
+    "soft-open": "chara/yui-soft-open.webp"
+  },
+  "imageNote": "イメージ",
+  "_説明": "AR記録再生の台本。speaker: yui（結）／system（調査隊員証）／voice（声だけの人物。name に名前）。prop は props の id。window: true で窓（ポスターの3D画像の部分）に景色が映る。",
+  "floor": "3F",
+  "footprint": "足跡③「居場所」",
+  "when": "半年前",
+  "place": "TIB 3F　カフェ",
+  "recLabel": "REC ● 半年前 ／ TIB 3F カフェ",
+  "lead": "3Fのカフェのポスターや丸い印にカメラを向けると、半年前の記録が再生される。",
+  "speakerSub": "半年前の記録",
+  "window": "town",
+  "poster": "poster-3F.jpg",
+  "target": "targets-3F.mind",
+  "props": [
+    {
+      "id": "memo1",
+      "kind": "note",
+      "title": "相談メモ（大学生）",
+      "lines": [
+        "起業したいけど、",
+        "向いてるか分からない",
+        "→ 分からなくていい。",
+        "　 確かめにおいで"
+      ],
+      "highlight": 2
+    },
+    {
+      "id": "memo2",
+      "kind": "note",
+      "title": "相談メモ（会社員）",
+      "lines": [
+        "会社を辞める勇気がない",
+        "→ 辞めなくていい。",
+        "　 週末に一回やってみよう"
+      ],
+      "highlight": 1
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "system",
+      "text": "記録を検出。……半年前のTIB 3F、カフェ。再生します。"
+    },
+    {
+      "speaker": "voice",
+      "name": "大学生",
+      "text": "起業したいんです。でも、自分に向いてるか分からなくて……。",
+      "prop": "memo1"
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "分からなくていいよ。私も、そうだった。",
+      "prop": "memo1"
+    },
+    {
+      "speaker": "yui",
+      "face": "normal",
+      "text": "多摩にね、無料でゆっくり確かめられる場所があるの。まず、話しにおいで。",
+      "window": true
+    },
+    {
+      "speaker": "voice",
+      "name": "会社員",
+      "text": "会社を辞める勇気が、なくて。",
+      "prop": "memo2",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "辞めなくていい。週末に一回、お店を出してみよう。",
+      "prop": "memo2",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "soft",
+      "text": "起業しない、って決めるのも、ちゃんとした答えだよ。",
+      "window": true
+    },
+    {
+      "speaker": "yui",
+      "face": "smile",
+      "text": "あの装置は、多摩のエールを東京に届けるためのもの。……ちゃんと、届いてるかな。",
+      "window": true
+    },
+    {
+      "speaker": "system",
+      "text": "記録はここで途切れている。",
+      "end": true
+    }
+  ],
+  "result": {
+    "heading": "足跡③「居場所」を記録した",
+    "learned": [
+      "結は今、迷っている誰かの「確かめる」を手伝っている",
+      "多摩には、無料でゆっくり確かめられる場所がある",
+      "起業しないと決めることも、ひとつの答え"
+    ],
+    "factLabel": "多摩の魅力",
+    "fact": "起業に関心があっても始めていない理由は「自己資金の不足」48.4%、「失敗のリスク」29.1%。だから、小さく確かめられる場所が要る。",
+    "continue": "調査記録へ",
+    "replay": "もう一度再生",
+    "continueUrl": "../#record"
+  }
+}

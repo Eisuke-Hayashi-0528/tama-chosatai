@@ -75,7 +75,7 @@ export function Bridge({ onNext }: { onNext: () => void }) {
 
         {choice && (
           <div className="bridge-grid">
-            {choice === 'start' ? (
+            {choice !== 'test' ? (
               <section className="hub-card pop-in" style={{ animationDelay: '.1s' }}>
                 <span className="hub-place">
                   <Icon name="pin" size={18} /> {h.facility.place}

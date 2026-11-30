@@ -5,16 +5,20 @@ import '@fontsource/noto-sans-jp/700.css';
 import '@fontsource/noto-sans-jp/900.css';
 import './ar.css';
 import * as THREE from 'three';
-import content from '../../content/ar/1F.json';
+import ar1F from '../../content/ar/1F.json';
+import ar2F from '../../content/ar/2F.json';
+import ar3F from '../../content/ar/3F.json';
 import { RecordScene, POSTER_ASPECT } from './scene';
-import { buildYuiTextures, hillsTexture, notebookTexture, photoTexture, ringTexture, ticketTexture } from './textures';
+import { buildYuiTextures, factoryTexture, hillsTexture, notebookTexture, photoTexture, ringTexture, ticketTexture, townTexture } from './textures';
 import { sfx } from '../sound';
 import type { YuiFace } from '../Yui';
 
-type Beat = { speaker: 'yui' | 'system'; text: string; face?: string; prop?: string; window?: boolean; end?: boolean };
-const beats = content.beats as Beat[];
+type Beat = { speaker: 'yui' | 'system' | 'voice'; name?: string; text: string; face?: string; prop?: string; window?: boolean; end?: boolean };
 const BASE = new URL('./', location.href).href; // ar/ フォルダ
 const params = new URLSearchParams(location.search);
+const FLOORS: Record<string, any> = { '1F': ar1F, '2F': ar2F, '3F': ar3F };
+const content: any = FLOORS[(params.get('floor') || '1F').toUpperCase()] || ar1F;
+const beats = content.beats as Beat[];
 
 const root = document.getElementById('ar-root')!;
 root.innerHTML = `
@@ -27,7 +31,7 @@ root.innerHTML = `
   ${Object.keys((content as any).characterImages || {}).length ? `<span class="img-note">${(content as any).imageNote}</span>` : ''}
   <div class="scan" id="scan">
     <div class="scan-frame"><span></span><span></span><span></span><span></span><div class="scan-line"></div></div>
-    <p id="scan-text">1Fのポスター全体を、枠の中に映してください</p>
+    <p id="scan-text">${content.floor}のポスター全体を、枠の中に映してください</p>
   </div>
   <div class="sub" id="sub" hidden>
     <div class="sub-name" id="sub-name"></div>
@@ -50,8 +54,8 @@ root.innerHTML = `
     <div class="result-card">
       <span class="start-label">記録完了</span>
       <h2>${content.result.heading}</h2>
-      <ul>${content.result.learned.map((l) => `<li>${l}</li>`).join('')}</ul>
-      <p class="result-fact"><b>多摩の事実</b>${content.result.fact}</p>
+      <ul>${content.result.learned.map((l: string) => `<li>${l}</li>`).join('')}</ul>
+      <p class="result-fact"><b>${content.result.factLabel || '多摩の事実'}</b>${content.result.fact}</p>
       <a class="btn" id="continue" href="${content.result.continueUrl}">${content.result.continue}</a>
       <button class="btn btn-ghost" id="replay">${content.result.replay}</button>
     </div>
@@ -71,16 +75,13 @@ async function prepareScene() {
     /* フォントが無くても続行 */
   }
   const yuiTex = await buildYuiTextures((content as any).characterImages, BASE);
-  const P = content.props;
-  scene = new RecordScene(yuiTex, {
-    hills: hillsTexture(),
-    ring: ringTexture(),
-    props: {
-      notebook: notebookTexture(P.notebook.title, P.notebook.lines),
-      photo: photoTexture(P.photo.caption),
-      ticket: ticketTexture(P.ticket.from, P.ticket.to, P.ticket.kind, P.ticket.line)
-    }
+  const props = (content.props as any[]).map((p) => {
+    if (p.kind === 'photo') return { id: p.id, tex: photoTexture(p.caption), aspect: 480 / 560 };
+    if (p.kind === 'ticket') return { id: p.id, tex: ticketTexture(p.from, p.to, p.kindLabel, p.line), aspect: 640 / 300 };
+    return { id: p.id, tex: notebookTexture(p.title, p.lines, p.highlight ?? -1), aspect: 640 / 480 };
   });
+  const win = content.window === 'factory' ? factoryTexture() : content.window === 'town' ? townTexture() : hillsTexture();
+  scene = new RecordScene(yuiTex, { hills: win, ring: ringTexture(), props });
   return scene;
 }
 
@@ -100,7 +101,8 @@ function showBeat(i: number) {
   sub.hidden = false;
   sub.classList.toggle('system', b.speaker === 'system');
   $('sub-name').innerHTML =
-    b.speaker === 'yui' ? `${content.speakerName}<small>${content.speakerSub}</small>` : `${content.systemName}`;
+    b.speaker === 'yui' ? `${content.speakerName}<small>${content.speakerSub}</small>` : b.speaker === 'voice' ? `${b.name}<small>${content.speakerSub}</small>` : `${content.systemName}`;
+  sub.classList.toggle('voice', b.speaker === 'voice');
   if (b.speaker === 'yui') {
     if (!scene.visible && beatIndex > 0) scene.appear();
     scene.setFace((b.face as YuiFace) || 'normal');
@@ -162,7 +164,7 @@ function finish() {
     sfx.correct();
     $('result').hidden = false;
     try {
-      localStorage.setItem('tama-demo:ar-1F', '1');
+      localStorage.setItem('tama-demo:ar-' + content.floor, '1');
     } catch {
       /* noop */
     }
@@ -200,7 +202,7 @@ async function startAR() {
   }
   const mind = new MindARThree({
     container: $('stage'),
-    imageTargetSrc: BASE + 'targets-1F.mind',
+    imageTargetSrc: BASE + content.target,
     uiLoading: 'no',
     uiScanning: 'no',
     uiError: 'no',
@@ -273,7 +275,7 @@ async function startPlain(useCamera: boolean) {
   // カメラなしのときは、ポスター自体も表示する（実物のポスターの代わり）
   if (!useCamera) {
     const tl = new THREE.TextureLoader();
-    tl.load(BASE + 'poster-1F.jpg', (t) => {
+    tl.load(BASE + content.poster, (t) => {
       t.colorSpace = THREE.SRGBColorSpace;
       const p = new THREE.Mesh(new THREE.PlaneGeometry(1, POSTER_ASPECT), new THREE.MeshBasicMaterial({ map: t }));
       p.renderOrder = -1;

@@ -24,6 +24,7 @@ export interface Puzzle {
   nextScreen?: string;
   locked?: boolean;
   phenomenon?: string;
+  search?: string;
   memoWord?: string;
   factIndex?: number;
   discoveryHeading?: string;
