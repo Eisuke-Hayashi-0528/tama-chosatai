@@ -42,8 +42,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,webmanifest}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        navigateFallbackDenylist: [/\/posters\//, /\/ar\//],
-        globIgnores: ['**/ar/**', '**/assets/mindar*', '**/assets/controller*']
+        navigateFallbackDenylist: [/\/posters\//, /\/ar\//, /\/sign-ar\//],
+        globIgnores: ['**/ar/**', '**/sign-ar/**', '**/assets/mindar*', '**/assets/controller*']
       }
     })
   ],

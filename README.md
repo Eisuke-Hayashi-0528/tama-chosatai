@@ -102,3 +102,12 @@ AIで作った画像には、画面の隅に小さく「イメージ」と表示
 - `ar/?floor=1F`・`ar/?floor=2F`・`ar/?floor=3F`。本編の各フロアの「発見」画面にボタンがあります
 - 台詞・表情・小道具・窓に映る景色（`hills`／`factory`／`town`）：`content/ar/1F.json`〜`3F.json`
 - 再生が終わると「調査記録へ」で本編に戻ります（`../#record`）
+
+## 看板AR謎（TIB異変調査隊 デモ）
+
+`sign-ar/` は、印刷した看板の写真（`public/sign-ar/assets/sign.jpg`）にスマホのカメラを向けると、指定の文字に色が付く謎のデモです。コーラル＝NODE、緑＝POINT、黄＝答え（IDEA）。
+
+- 開き方：公開URLの末尾に `sign-ar/` を付ける。`sign-ar/?demo` でカメラを使わず写真の上で同じ表示を再生（カメラが使えないときも自動で切り替わる）
+- ビルドを通さない静的ページで、`public/sign-ar/` がそのまま配信される。謎の設定は `index.html` 冒頭の `ANSWER` と `GROUPS`
+- `assets/targets.mind` は `sign.jpg` から作った MindAR の認識データ。写真を変えたら作り直す。`assets/letter-mask.png` は文字の形のマスク（R値＝文字番号＋1）
+- `lib/` は MindAR 1.2.5 と three.js 0.160.0 を同梱（本編の three とは別。MindAR が古いAPIを使うため 0.161 以下にすること）
