@@ -105,9 +105,11 @@ AIで作った画像には、画面の隅に小さく「イメージ」と表示
 
 ## 看板AR謎（TIB異変調査隊 デモ）
 
-`sign-ar/` は、印刷した看板の写真（`public/sign-ar/assets/sign.jpg`）にスマホのカメラを向けると、指定の文字に色が付く謎のデモです。コーラル＝NODE、緑＝POINT、黄＝答え（IDEA）。
+`sign-ar/` は、Open Innovation Field TAMA の看板にスマホのカメラを向けると、看板の文字に色がぴったり重なって付く謎のデモです。コーラル＝NODE、緑＝POINT、黄＝答え（IDEA）。
 
-- 開き方：公開URLの末尾に `sign-ar/` を付ける。`sign-ar/?demo` でカメラを使わず写真の上で同じ表示を再生（カメラが使えないときも自動で切り替わる）
-- ビルドを通さない静的ページで、`public/sign-ar/` がそのまま配信される。謎の設定は `index.html` 冒頭の `ANSWER` と `GROUPS`
-- `assets/targets.mind` は `sign.jpg` から作った MindAR の認識データ。写真を変えたら作り直す。`assets/letter-mask.png` は文字の形のマスク（R値＝文字番号＋1）
+- 開き方：公開URLの末尾に `sign-ar/` を付ける。黒い画面の「カメラを起動する」から始まり、正解すると施設紹介、最後に「トップに戻る」
+- カメラが使えないときは、看板の画像の上で同じ表示に切り替わる（`sign-ar/?demo` でも出せる）
+- ビルドを通さない静的ページで、`public/sign-ar/` がそのまま配信される。謎の設定は `index.html` の `ANSWER` と `GROUPS`
+- `assets/sign-front.jpg` が看板を正面から撮った画像（2000×273）。`assets/targets.mind`（MindAR の認識データ）と `assets/letter-mask.png`（R＝文字番号＋1、G＝文字の濃さ）はこの画像から作っている。画像を変えたら両方作り直す
+- 施設紹介のカード写真は `assets/info-point.jpg`・`info-node.jpg`・`info-idea.jpg`（3:2）。今は入口写真 `sign.jpg` の切り抜きなので、館内の写真に差し替える
 - `lib/` は MindAR 1.2.5 と three.js 0.160.0 を同梱（本編の three とは別。MindAR が古いAPIを使うため 0.161 以下にすること）
